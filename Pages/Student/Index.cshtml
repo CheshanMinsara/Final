@@ -1,0 +1,70 @@
+﻿@page
+@model FinalProject.Pages.Student.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, skyblue 40%, #ffffff 80%);
+    }
+
+    .card {
+        max-width: 700px;
+        margin: 60px auto 0 auto;
+        padding: 40px 30px;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        border-radius: 20px;
+    }
+</style>
+
+<div class="card text-center card">
+    <div class="text-center">
+        <h1 class="text-info">All Students</h1>
+
+        <p>
+            <a class="btn btn-outline-info" asp-page="Create">Create New</a>
+        </p>
+        <table class="table">
+            <thead>
+                <tr>
+                    @* <th>
+                        @Html.DisplayNameFor(model => model.Students[0].StudentId)
+                    </th> *@
+                    <th>
+                        @Html.DisplayNameFor(model => model.Students[0].StudentName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Students[0].City)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Students[0].CourseId)
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Students)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.StudentName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.City)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Course.CourseId)
+                        </td>
+                        <td>
+                            <a class="btn btn-info" asp-page="./Edit" asp-route-id="@item.StudentId">Edit</a> |
+                            <a class="btn btn-info" asp-page="./Details" asp-route-id="@item.StudentId">Details</a> |
+                            <a class="btn btn-danger" asp-page="./Delete" asp-route-id="@item.StudentId">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
